@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note Book</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      flex: 1;
+      display: flex;
+    }
+    /* Left panel */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      border-right: 2px solid #ddd;
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sidebar button {
+      background: #0c0f0c;
+      color: rgb(10, 219, 48);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      text-align: left;
+    }
+    .sidebar button:hover {
+      background: #e8ede8;
+    }
+    .delete-btn {
+      background: #e74c3c;
+      color: white;
+    }
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+    #recentDoc {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #333;
+      display: none;
+    }
+    /* Right editor area */
+    .editor-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    textarea {
+      width: 80%;
+      height: 400px;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Note Book</h1>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button onclick="saveDoc()">💾 Save</button>
+      <button onclick="viewRecent()">📂 View Recent</button>
+      <button class="delete-btn" onclick="deleteRecent()">🗑 Delete Recent</button>
+      <div id="recentDoc"></div>
+    </div>
+
+    <!-- Editor Area -->
+    <div class="editor-area">
+      <textarea id="editor" placeholder="Start writing..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const recentDoc = document.getElementById('recentDoc');
+
+    // Always blank on load
+    window.onload = () => {
+      editor.value = "";
+    };
+
+    function saveDoc() {
+      localStorage.setItem('lastDoc', editor.value);
+      alert("Document saved!");
+      editor.value = ""; // clear the editor after saving
+    }
+
+    function viewRecent() {
+      const saved = localStorage.getItem('lastDoc');
+      if (saved) {
+        recentDoc.textContent = saved;
+        recentDoc.style.display = "block";
+      } else {
+        recentDoc.textContent = "No recent document found.";
+        recentDoc.style.display = "block";
+      }
+    }
+
+    function deleteRecent() {
+      localStorage.removeItem('lastDoc');
+      recentDoc.textContent = "Recent document deleted.";
+    }
+  </script>
+</body>
+</html>
